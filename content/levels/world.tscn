@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dwr5a7bxjujj6"]
+
+[ext_resource type="Script" uid="uid://df3xubrf8w8w5" path="res://content/scripts/world.gd" id="1_0l25m"]
+[ext_resource type="PackedScene" uid="uid://ctkr01b5xx1vw" path="res://content/objects/fish_bowl.tscn" id="1_uuq2g"]
+
+[node name="world" type="Node2D" unique_id=976775644]
+script = ExtResource("1_0l25m")
+
+[node name="fish_bowl" parent="." unique_id=46954956 instance=ExtResource("1_uuq2g")]
+position = Vector2(532, 542)

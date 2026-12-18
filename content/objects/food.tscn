@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b3625e775ssny"]
+
+[ext_resource type="Script" uid="uid://dxq85prxtuw3u" path="res://content/scripts/food.gd" id="1_mbbvh"]
+[ext_resource type="Texture2D" uid="uid://jkqlbnhho5bd" path="res://content/art/food-heart.png" id="2_mbbvh"]
+[ext_resource type="Script" uid="uid://bb381jihaknkk" path="res://content/scripts/sound.gd" id="3_f22xc"]
+[ext_resource type="AudioStream" uid="uid://c36wg6p7lo7um" path="res://content/audio/audio_bubble.ogg" id="5_6t0ru"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jn7cx"]
+radius = 22.0
+
+[node name="food" type="CharacterBody2D" unique_id=1997773878]
+script = ExtResource("1_mbbvh")
+
+[node name="food_heart" type="Sprite2D" parent="." unique_id=1475632257]
+texture = ExtResource("2_mbbvh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=974167490]
+shape = SubResource("CircleShape2D_jn7cx")
+disabled = true
+
+[node name="Timer" type="Timer" parent="." unique_id=2124983682]
+wait_time = 0.2
+one_shot = true
+autostart = true
+
+[node name="sound_drop" type="AudioStreamPlayer2D" parent="." unique_id=90488801]
+script = ExtResource("3_f22xc")
+sounds = Array[AudioStream]([ExtResource("5_6t0ru")])

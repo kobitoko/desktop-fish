@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bnwn1o5u4uy3a"]
+
+[ext_resource type="Script" uid="uid://ddyo5hdjha71w" path="res://content/scripts/fish.gd" id="1_18pb0"]
+[ext_resource type="Texture2D" uid="uid://dut24ctivvxse" path="res://content/art/fish/goldfish-ryukin-03.png" id="2_18pb0"]
+[ext_resource type="Texture2D" uid="uid://dlr4snqkeaxxo" path="res://content/art/fish/goldfish-ryukin-02.png" id="2_tipu8"]
+[ext_resource type="AudioStream" uid="uid://cx1bgqqlnr4vx" path="res://content/audio/audio_chomp_1.ogg" id="3_pdhu2"]
+[ext_resource type="Texture2D" uid="uid://baamjk6u7nltv" path="res://content/art/fish/goldfish-ryukin-04.png" id="4_5wlbd"]
+[ext_resource type="Script" uid="uid://bb381jihaknkk" path="res://content/scripts/sound.gd" id="4_574d3"]
+[ext_resource type="AudioStream" uid="uid://c4p3pd00ybcli" path="res://content/audio/audio_chomp_2.ogg" id="5_e6e2s"]
+[ext_resource type="Script" uid="uid://df6ogija37rwu" path="res://content/scripts/random_position.gd" id="8_syjhg"]
+[ext_resource type="AudioStream" uid="uid://cjm5vvm81dg88" path="res://content/audio/audio_pop.ogg" id="9_0tws5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0tws5"]
+radius = 25.0
+height = 130.0
+
+[node name="fish" type="CharacterBody2D" unique_id=115790181]
+script = ExtResource("1_18pb0")
+images = Array[CompressedTexture2D]([ExtResource("2_tipu8"), ExtResource("2_18pb0"), ExtResource("4_5wlbd")])
+
+[node name="fish_sprite" type="Sprite2D" parent="." unique_id=649113367]
+texture = ExtResource("2_18pb0")
+
+[node name="fish_area" type="Area2D" parent="." unique_id=418088177]
+
+[node name="mouth_collision" type="CollisionShape2D" parent="fish_area" unique_id=518146582]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_0tws5")
+
+[node name="sound_eat" type="AudioStreamPlayer2D" parent="." unique_id=257842002]
+stream = ExtResource("3_pdhu2")
+script = ExtResource("4_574d3")
+sounds = Array[AudioStream]([ExtResource("3_pdhu2"), ExtResource("5_e6e2s")])
+
+[node name="random_position" type="Timer" parent="." unique_id=789003471]
+autostart = true
+script = ExtResource("8_syjhg")
+
+[node name="sound_grow" type="AudioStreamPlayer2D" parent="." unique_id=906024536]
+script = ExtResource("4_574d3")
+sounds = Array[AudioStream]([ExtResource("9_0tws5")])
