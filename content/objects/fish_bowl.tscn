@@ -4,18 +4,30 @@
 [ext_resource type="PackedScene" uid="uid://bnwn1o5u4uy3a" path="res://content/objects/fish.tscn" id="2_7q6t4"]
 [ext_resource type="Script" uid="uid://3lyaiefg12r7" path="res://content/scripts/food_container.gd" id="3_e10fa"]
 [ext_resource type="Texture2D" uid="uid://cn6qgpo86hl2g" path="res://content/art/fishbowl/fishbowl-front.png" id="4_7q6t4"]
+[ext_resource type="Material" uid="uid://0601hb2dwxqe" path="res://content/shaders/plant_shader_material.tres" id="4_jafhj"]
+[ext_resource type="Texture2D" uid="uid://k4w2ttg63grl" path="res://content/art/decor/plant-2.png" id="4_mft1d"]
 [ext_resource type="Texture2D" uid="uid://b4imy37h7jked" path="res://content/art/fishbowl/water-button-mask.png" id="5_e10fa"]
+[ext_resource type="Texture2D" uid="uid://betmhvma4qa37" path="res://content/art/decor/plant-4.png" id="5_jafhj"]
 [ext_resource type="Script" uid="uid://1tnrknidmrya" path="res://content/scripts/water_button.gd" id="6_e8edq"]
+[ext_resource type="Texture2D" uid="uid://c6rlvrgr84jc4" path="res://content/art/decor/plant-5.png" id="6_xbuai"]
 [ext_resource type="Script" uid="uid://cchei38tdfps6" path="res://content/scripts/fishbowl_move_button.gd" id="7_0a5oi"]
+[ext_resource type="Texture2D" uid="uid://dvjsbku7vklm0" path="res://content/art/decor/plant-6.png" id="7_arkaq"]
 [ext_resource type="Texture2D" uid="uid://b16l1khc5mk2w" path="res://content/art/fishbowl/bowl-button-mask.png" id="7_hrjh0"]
+[ext_resource type="Texture2D" uid="uid://guiujjn0oq3y" path="res://content/art/decor/plant-7.png" id="8_ctma5"]
+[ext_resource type="Texture2D" uid="uid://d6bh6dcmuv1k" path="res://content/art/decor/sandcastle.png" id="9_r43xt"]
 [ext_resource type="Texture2D" uid="uid://0646vx7xtw1s" path="res://content/art/ui/UI-window-resize.png" id="9_rbgeb"]
 [ext_resource type="Script" uid="uid://cdcrkxvxw71h7" path="res://content/scripts/resize_button.gd" id="10_p0thd"]
 [ext_resource type="Script" uid="uid://dk3w00yxijqmo" path="res://content/objects/tooltip.gd" id="11_tc5td"]
 [ext_resource type="Texture2D" uid="uid://jkqlbnhho5bd" path="res://content/art/food-heart.png" id="12_n1ew3"]
 [ext_resource type="Texture2D" uid="uid://dtnar7jc63ms5" path="res://content/art/ui/UI-audio-muted.png" id="13_05aie"]
+[ext_resource type="PackedScene" uid="uid://dblgmit2ndqnw" path="res://content/particles/bubble_particles.tscn" id="13_ctma5"]
 [ext_resource type="Texture2D" uid="uid://ch6oxfcwcxix" path="res://content/art/ui/UI-audio-volume-mid.png" id="14_alh8u"]
 [ext_resource type="Texture2D" uid="uid://ckj62leewulhn" path="res://content/art/ui/UI-window-move.png" id="15_4s4u6"]
+[ext_resource type="Texture2D" uid="uid://cxpy51oxcvqxg" path="res://content/art/bubble/bubble-tiny-1.png" id="15_lfg4g"]
 [ext_resource type="Script" uid="uid://br26dxa6kkfqy" path="res://content/scripts/mute_button.gd" id="16_05aie"]
+[ext_resource type="Texture2D" uid="uid://dwr1o4sqt8n2n" path="res://content/art/bubble/bubble-tiny-3.png" id="16_r43xt"]
+[ext_resource type="Script" uid="uid://cfh024fx5fygl" path="res://content/scripts/close_button.gd" id="21_r43xt"]
+[ext_resource type="Texture2D" uid="uid://cp3pi0kyjxdww" path="res://content/art/ui/UI-window-close.png" id="28_lfg4g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n1kk5"]
 size = Vector2(754.3631, 91)
@@ -37,6 +49,37 @@ script = ExtResource("7_0a5oi")
 [node name="fishbowl_backing" type="Sprite2D" parent="." unique_id=621306033]
 texture = ExtResource("1_jjh3r")
 
+[node name="decor" type="Node2D" parent="." unique_id=233878414]
+
+[node name="Plant2" type="Sprite2D" parent="decor" unique_id=520738471]
+material = ExtResource("4_jafhj")
+position = Vector2(-217, 119)
+texture = ExtResource("4_mft1d")
+
+[node name="Plant4" type="Sprite2D" parent="decor" unique_id=1980220740]
+material = ExtResource("4_jafhj")
+position = Vector2(117, 97)
+texture = ExtResource("5_jafhj")
+
+[node name="Sandcastle" type="Sprite2D" parent="decor" unique_id=367763753]
+position = Vector2(-81, 193)
+texture = ExtResource("9_r43xt")
+
+[node name="Plant5" type="Sprite2D" parent="decor" unique_id=172641310]
+material = ExtResource("4_jafhj")
+position = Vector2(33, 298)
+texture = ExtResource("6_xbuai")
+
+[node name="Plant7" type="Sprite2D" parent="decor" unique_id=1992929838]
+material = ExtResource("4_jafhj")
+position = Vector2(172, 296)
+texture = ExtResource("8_ctma5")
+
+[node name="Plant6" type="Sprite2D" parent="decor" unique_id=860993134]
+material = ExtResource("4_jafhj")
+position = Vector2(-166, 312)
+texture = ExtResource("7_arkaq")
+
 [node name="fish" parent="." unique_id=115790181 instance=ExtResource("2_7q6t4")]
 position = Vector2(4, 1)
 
@@ -44,18 +87,29 @@ position = Vector2(4, 1)
 position = Vector2(-519, -530)
 script = ExtResource("3_e10fa")
 
+[node name="bubbles" type="Node2D" parent="." unique_id=1010003202]
+
+[node name="bubble_particles" parent="bubbles" unique_id=1651592076 instance=ExtResource("13_ctma5")]
+position = Vector2(76, 319)
+amount = 5
+image = ExtResource("15_lfg4g")
+
+[node name="bubble_particles2" parent="bubbles" unique_id=232696947 instance=ExtResource("13_ctma5")]
+position = Vector2(-260, 256)
+image = ExtResource("15_lfg4g")
+
+[node name="bubble_particles3" parent="bubbles" unique_id=1478193004 instance=ExtResource("13_ctma5")]
+position = Vector2(200, 310)
+amount = 4
+image = ExtResource("16_r43xt")
+
+[node name="bubble_particles4" parent="bubbles" unique_id=1871176805 instance=ExtResource("13_ctma5")]
+position = Vector2(-37, 78)
+amount = 3
+image = ExtResource("15_lfg4g")
+
 [node name="fishbowl_front" type="Sprite2D" parent="." unique_id=1365375330]
 texture = ExtResource("4_7q6t4")
-
-[node name="water_button" type="TextureButton" parent="." unique_id=719666806]
-self_modulate = Color(1, 0, 1, 0)
-offset_left = -516.0
-offset_top = -596.0
-offset_right = 523.0
-offset_bottom = 464.0
-scale = Vector2(1, 1.1)
-texture_normal = ExtResource("5_e10fa")
-script = ExtResource("6_e8edq")
 
 [node name="food_floor" type="StaticBody2D" parent="." unique_id=1231741194]
 position = Vector2(-41.99999, 356)
@@ -73,6 +127,41 @@ rotation = -1.1362094
 scale = Vector2(1.0000017, 1.0000017)
 shape = SubResource("RectangleShape2D_f22xc")
 
+[node name="water_button" type="TextureButton" parent="." unique_id=719666806]
+self_modulate = Color(1, 0, 1, 0)
+offset_left = -516.0
+offset_top = -596.0
+offset_right = 523.0
+offset_bottom = 464.0
+scale = Vector2(1, 1.1)
+texture_normal = ExtResource("5_e10fa")
+script = ExtResource("6_e8edq")
+
+[node name="resize_button" type="Button" parent="." unique_id=181588474]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 103.0
+offset_top = 353.0
+offset_right = 412.0
+offset_bottom = 536.0
+script = ExtResource("10_p0thd")
+
+[node name="mute_button" type="Button" parent="." unique_id=2077822201]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -274.0
+offset_top = -530.0
+offset_right = -33.0
+offset_bottom = -336.0
+toggle_mode = true
+script = ExtResource("16_05aie")
+
+[node name="close_button" type="Button" parent="." unique_id=1933500356]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 310.0
+offset_top = -464.0
+offset_right = 541.0
+offset_bottom = -280.0
+script = ExtResource("21_r43xt")
+
 [node name="tooltip" type="Sprite2D" parent="." unique_id=2083705873]
 texture = ExtResource("13_05aie")
 script = ExtResource("11_tc5td")
@@ -81,22 +170,6 @@ tooltips = Dictionary[int, CompressedTexture2D]({
 1: ExtResource("13_05aie"),
 2: ExtResource("14_alh8u"),
 3: ExtResource("15_4s4u6"),
-4: ExtResource("9_rbgeb")
+4: ExtResource("9_rbgeb"),
+5: ExtResource("28_lfg4g")
 })
-
-[node name="resize_button" type="Button" parent="." unique_id=181588474]
-self_modulate = Color(1, 1, 1, 0)
-offset_left = 183.0
-offset_top = 333.0
-offset_right = 400.0
-offset_bottom = 505.0
-script = ExtResource("10_p0thd")
-
-[node name="mute_button" type="Button" parent="." unique_id=2077822201]
-self_modulate = Color(1, 1, 1, 0)
-offset_left = -241.0
-offset_top = -516.0
-offset_right = -33.0
-offset_bottom = -336.0
-toggle_mode = true
-script = ExtResource("16_05aie")

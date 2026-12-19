@@ -13,4 +13,4 @@ signal show_tooltip(type: tooltip_type)
 @warning_ignore("unused_signal")
 signal hide_tooltip()
 
-enum tooltip_type {FOOD, MUTE, SOUND, MOVE_WIN, RESIZE_WIN}
+enum tooltip_type {FOOD, MUTE, SOUND, MOVE_WIN, RESIZE_WIN, CLOSE}

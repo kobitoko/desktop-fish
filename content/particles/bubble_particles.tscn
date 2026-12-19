@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dblgmit2ndqnw"]
+
+[ext_resource type="Texture2D" uid="uid://cxpy51oxcvqxg" path="res://content/art/bubble/bubble-tiny-1.png" id="1_ojrr0"]
+[ext_resource type="Script" uid="uid://c2qhy0ewt0k5n" path="res://content/scripts/bubble_particles.gd" id="2_167ih"]
+[ext_resource type="Script" uid="uid://bb381jihaknkk" path="res://content/scripts/sound.gd" id="3_lk0f0"]
+[ext_resource type="AudioStream" uid="uid://do2kas7i07gxa" path="res://content/audio/audio_bubbles_1.ogg" id="4_mpsks"]
+[ext_resource type="AudioStream" uid="uid://c34stlw4n64pi" path="res://content/audio/audio_bubbles_2.ogg" id="5_11snu"]
+[ext_resource type="AudioStream" uid="uid://b1dcs75m6m6g1" path="res://content/audio/audio_bubbles_3.ogg" id="6_lxkn2"]
+
+[node name="bubble_particles" type="CPUParticles2D" unique_id=1651592076]
+texture = ExtResource("1_ojrr0")
+lifetime = 2.5
+explosiveness = 0.42
+randomness = 0.4
+lifetime_randomness = 0.5
+direction = Vector2(0, -1)
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 120.0
+angular_velocity_min = 8.0
+angular_velocity_max = 36.0
+scale_amount_min = 0.8
+scale_amount_max = 1.5
+script = ExtResource("2_167ih")
+
+[node name="bubble_sound" type="AudioStreamPlayer2D" parent="." unique_id=1590765585]
+script = ExtResource("3_lk0f0")
+sounds = Array[AudioStream]([ExtResource("4_mpsks"), ExtResource("5_11snu"), ExtResource("6_lxkn2")])
+linear_volume = 0.35
+
+[node name="Timer" type="Timer" parent="." unique_id=344411023]

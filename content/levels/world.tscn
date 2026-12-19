@@ -7,4 +7,4 @@
 script = ExtResource("1_0l25m")
 
 [node name="fish_bowl" parent="." unique_id=46954956 instance=ExtResource("1_uuq2g")]
-position = Vector2(532, 542)
+position = Vector2(515, 510)
